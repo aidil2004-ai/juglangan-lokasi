@@ -2098,5 +2098,303 @@
         }, 3500);
       }
     </script>
+  <script>
+/* ===== PERBAIKAN: alarm sonar, peta gempa, animasi ===== */
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ================= TAMPILAN & ANIMASI ================= */
+  const style = document.createElement("style");
+  style.textContent = `
+    body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
+      background:radial-gradient(circle at 25% 30%,rgba(14,165,233,.18),transparent 40%),
+                 radial-gradient(circle at 75% 65%,rgba(16,185,129,.14),transparent 40%);
+      animation:aurora 14s ease-in-out infinite alternate}
+    body{background:#020617;isolation:isolate}
+    @keyframes aurora{to{transform:translate(8%,-6%) rotate(12deg)}}
+    .tab-content:not(.hidden)>*{animation:naik .6s ease backwards}
+    .tab-content>*:nth-child(2){animation-delay:.08s}
+    .tab-content>*:nth-child(3){animation-delay:.16s}
+    .tab-content>*:nth-child(4){animation-delay:.24s}
+    @keyframes naik{from{opacity:0;transform:translateY(18px)}}
+    #section-cuaca .grid>.glass-card{transition:transform .25s,box-shadow .25s}
+    #section-cuaca .grid>.glass-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(14,165,233,.2)}
+    #weather-icon-container{animation:melayang 3s ease-in-out infinite}
+    @keyframes melayang{50%{transform:translateY(-8px)}}
+    #quake-alert-modal:not(.hidden)>div{animation:muncul .5s cubic-bezier(.2,1.5,.4,1),denyut 1.8s .5s infinite;
+      max-height:92vh;overflow-y:auto}
+    @keyframes muncul{from{opacity:0;transform:scale(.6)}}
+    @keyframes denyut{0%{box-shadow:0 0 0 0 rgba(244,63,94,.7)}100%{box-shadow:0 0 0 28px rgba(244,63,94,0)}}
+    .sonar{width:96px;height:96px;margin:0 auto;border-radius:50%;position:relative;overflow:hidden;
+      border:2px solid #34d399;background:repeating-radial-gradient(circle,transparent 0 15px,rgba(52,211,153,.35) 16px 17px)}
+    .sonar::after{content:"";position:absolute;inset:0;border-radius:50%;
+      background:conic-gradient(rgba(52,211,153,.85),transparent 90deg);animation:putar 1.8s linear infinite}
+    @keyframes putar{to{transform:rotate(360deg)}}
+    .episenter{position:relative}
+    .episenter i,.episenter b{position:absolute;inset:0;border-radius:50%}
+    .episenter b{background:#f43f5e;border:3px solid #fff}
+    .episenter i{border:3px solid #f43f5e;animation:riak 1.8s ease-out infinite}
+    .episenter i+i{animation-delay:.9s}
+    @keyframes riak{to{transform:scale(5);opacity:0}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+  `;
+  document.head.appendChild(style);
+
+  // Perbaiki hal kecil pada tampilan
+  const spinner = document.querySelector("#quake-loading > div");
+  if (spinner) spinner.classList.add("border-[3px]");
+  // Saran lokasi di menu Maps jangan tertutup peta
+  const formCard = document.querySelector("#section-maps > div");
+  if (formCard) formCard.classList.add("z-20");
+
+  /* ================= TOMBOL ALARM ================= */
+  const banner = document.querySelector("#section-gempa > div");
+  const bar = document.createElement("div");
+  bar.className = "glass-card rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs";
+  bar.innerHTML = `
+    <button id="btn-alarm-on" class="px-3 py-2 rounded-lg bg-emerald-600 text-white font-bold">🔔 Aktifkan Suara &amp; Getar</button>
+    <button id="btn-alarm-test" class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Tes Alarm</button>
+    <span id="alarm-status" class="text-amber-300">Alarm belum aktif. Ketuk tombol hijau.</span>`;
+  banner.after(bar);
+
+  /* ================= PETA PUSAT GEMPA ================= */
+  const mapCard = document.createElement("div");
+  mapCard.className = "glass-card rounded-xl p-2 relative";
+  mapCard.innerHTML = `
+    <div class="flex items-center justify-between gap-2 px-2 py-1">
+      <h3 class="text-sm font-bold text-white">Peta Pusat Gempa</h3>
+      <a id="link-gmaps" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">Buka di Google Maps</a>
+    </div>
+    <div id="quake-map" class="w-full h-[300px] rounded-lg mt-1"></div>`;
+  $("latest-quake-card").after(mapCard);
+
+  let quakeMap = null;
+  let quakeMarker = null;
+
+  const gmaps = (p) => `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+
+  function drawQuakeMap() {
+    const p = state.latestQuakeCoords;
+    if (!p || !window.L) return;
+    $("link-gmaps").href = gmaps(p);
+    if ($("section-gempa").classList.contains("hidden")) return;
+
+    if (!quakeMap) {
+      quakeMap = L.map("quake-map").setView([p.lat, p.lng], 7);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Esri", maxZoom: 18 }).addTo(quakeMap);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 18 }).addTo(quakeMap);
+      quakeMarker = L.marker([p.lat, p.lng], {
+        icon: L.divIcon({ className: "", html: '<div class="episenter" style="width:18px;height:18px"><i></i><i></i><b></b></div>', iconSize: [18, 18] }),
+      }).addTo(quakeMap);
+    }
+    quakeMap.invalidateSize();
+    // Geser peta hanya kalau gempanya berubah
+    if (!quakeMarker.shown || !quakeMarker.getLatLng().equals([p.lat, p.lng])) {
+      quakeMarker.setLatLng([p.lat, p.lng]);
+      quakeMap.setView([p.lat, p.lng], 7);
+      quakeMarker.shown = true;
+    }
+  }
+
+  const oldSwitchTab = window.switchTab;
+  window.switchTab = function (name) {
+    oldSwitchTab(name);
+    if (name === "gempa") setTimeout(drawQuakeMap, 150);
+  };
+
+  /* ================= SUARA SONAR & GETAR ================= */
+  let audio = null;
+  let alarmTimer = null;
+  let autoStop = null;
+
+  function unlockAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.resolve();
+    if (!audio) audio = new AC();
+    return audio.resume().then(() => {
+      if (audio.state === "running") {
+        $("alarm-status").textContent = "Alarm aktif selama website ini terbuka.";
+        $("alarm-status").className = "text-emerald-300";
+      }
+    });
+  }
+  // Browser HP baru mengizinkan suara setelah layar pernah disentuh
+  ["pointerup", "keydown"].forEach((e) => document.addEventListener(e, unlockAudio));
+
+  // Bunyi "ting" sonar kapal selam dengan gema
+  function ping() {
+    if (!audio || audio.state !== "running") return;
+    [[0, 0.7], [0.35, 0.22], [0.7, 0.08]].forEach(([delay, volume]) => {
+      const t = audio.currentTime + delay;
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.frequency.setValueAtTime(1450, t);
+      osc.frequency.exponentialRampToValueAtTime(1380, t + 0.9);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(volume, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + 1.2);
+    });
+  }
+
+  function beat() {
+    ping();
+    if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+  }
+
+  window.startContinuousVibration = function () {
+    clearInterval(alarmTimer);
+    clearTimeout(autoStop);
+    beat();
+    alarmTimer = setInterval(beat, 2000);
+    autoStop = setTimeout(silence, 60000); // berhenti sendiri setelah 1 menit
+  };
+
+  function silence() {
+    clearInterval(alarmTimer);
+    clearTimeout(autoStop);
+    if (navigator.vibrate) navigator.vibrate(0);
+  }
+
+  window.stopQuakeAlert = function () {
+    silence();
+    $("quake-alert-modal").classList.add("hidden");
+  };
+
+  /* ================= POP-UP GEMPA ================= */
+  const modalBox = document.querySelector("#quake-alert-modal > div");
+  const sonar = document.createElement("div");
+  sonar.className = "sonar";
+  modalBox.firstElementChild.replaceWith(sonar);
+  const modalLink = document.createElement("a");
+  modalLink.target = "_blank";
+  modalLink.rel = "noopener";
+  modalLink.className = "block py-2 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs";
+  modalLink.textContent = "Lihat Lokasi di Google Maps";
+  modalBox.lastElementChild.before(modalLink);
+
+  const oldTrigger = window.triggerQuakeAlertModal;
+  window.triggerQuakeAlertModal = function (quake) {
+    const p = parseCoords(quake.Coordinates);
+    modalLink.classList.toggle("hidden", !p);
+    if (p) modalLink.href = gmaps(p);
+    oldTrigger(quake);
+  };
+
+  $("btn-alarm-on").onclick = () => unlockAudio().then(() => {
+    ping();
+    if (navigator.vibrate) navigator.vibrate(200);
+    else showToast("HP/browser ini tidak mendukung getar. Suara tetap berbunyi.", "info");
+  });
+
+  $("btn-alarm-test").onclick = () => unlockAudio().then(() => triggerQuakeAlertModal({
+    Magnitude: "5.0 (TES)", Tanggal: "Simulasi", Jam: "bukan gempa asli",
+    Wilayah: "Ini hanya uji coba alarm", Kedalaman: "10 km", Coordinates: "-7.71,114.00",
+  }));
+
+  // Alarm hanya untuk gempa yang lebih baru daripada saat website dibuka
+  let lastQuakeTime = null;
+  window.checkNewEarthquakeAlert = function (quake) {
+    const time = Date.parse(quake && quake.DateTime);
+    if (!time || document.hidden) return; // dicek lagi saat website dibuka
+    if (lastQuakeTime !== null && time > lastQuakeTime) {
+      triggerQuakeAlertModal(quake);
+    }
+    lastQuakeTime = Math.max(time, lastQuakeTime || 0);
+  };
+
+  /* ================= DATA BMKG ================= */
+  async function getBmkg(urls) {
+    for (const url of urls) {
+      try {
+        const res = await fetch(url.startsWith("/") ? url : `${url}?t=${Date.now()}`);
+        if (res.ok) return (await res.json()).Infogempa.gempa;
+      } catch (e) { /* coba alamat berikutnya */ }
+    }
+    throw new Error("Data BMKG tidak bisa diambil");
+  }
+
+  window.loadEarthquakeData = async function (manual) {
+    if (state.isQuakeLoading) return;
+    state.isQuakeLoading = true;
+    const icon = $("icon-refresh-gempa");
+    icon.classList.add("animate-spin");
+    try {
+      const quake = await getBmkg([
+        "/api/gempa?jenis=terbaru",
+        "https://www.bmkg.go.id/publik/gempa",
+        "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+      ]);
+      checkNewEarthquakeAlert(quake);
+      renderLatestQuake(quake);
+      $("quake-loading").style.display = "none";
+      $("quake-content").classList.remove("hidden");
+      state.quakeDataLoaded = true;
+
+      try {
+        renderQuakeHistoryTable(await getBmkg([
+          "/api/gempa?jenis=dirasakan",
+          "https://www.bmkg.go.id/publik/gempa/dirasakan",
+          "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+        ]));
+      } catch (e) { console.error(e); }
+
+      if (manual) showToast("Data gempa BMKG diperbarui.", "info");
+    } catch (err) {
+      console.error(err);
+      $("quake-loading").style.display = "none";
+      if (manual || !state.quakeDataLoaded) showToast("Gagal mengambil data gempa. Periksa jaringan.", "error");
+    } finally {
+      icon.classList.remove("animate-spin");
+      state.isQuakeLoading = false;
+    }
+  };
+  $("btn-refresh-gempa").onclick = () => loadEarthquakeData(true);
+
+  // Begitu website dibuka lagi, langsung cek; saat ditinggal, alarm dimatikan
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) silence();
+    else loadEarthquakeData();
+  });
+
+  const oldRender = window.renderLatestQuake;
+  window.renderLatestQuake = function (gempa) {
+    // Kembalikan warna kotak magnitudo sebelum diwarnai ulang
+    $("quake-mag-badge").className =
+      "w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 flex flex-col items-center justify-center shrink-0 shadow-md";
+    oldRender(gempa);
+
+    const shield = document.querySelector("#tsunami-status-pill .fa-shield-check");
+    if (shield) shield.classList.replace("fa-shield-check", "fa-shield-halved");
+
+    // Gambar shakemap: alamat resmi sekarang, lalu cadangan
+    const img = $("quake-shakemap");
+    const urls = [
+      `https://cdn.bmkg.go.id/${gempa.Shakemap}`,
+      `https://static.bmkg.go.id/${gempa.Shakemap}`,
+      `https://data.bmkg.go.id/DataMKG/TEWS/${gempa.Shakemap}`,
+    ];
+    let i = 0;
+    img.onload = () => { $("quake-shakemap-link").href = img.src; };
+    img.onerror = () => { if (++i < urls.length) img.src = urls[i]; };
+    img.src = urls[0];
+    $("quake-shakemap-link").href = urls[0];
+
+    drawQuakeMap();
+  };
+
+  // Jam selalu WIB, walaupun zona waktu HP berbeda
+  window.updateClock = function () {
+    $("header-clock").textContent =
+      new Date().toLocaleTimeString("id-ID", { hour12: false, timeZone: "Asia/Jakarta" }) + " WIB";
+  };
+})();
+    </script>
   </body>
 </html>
