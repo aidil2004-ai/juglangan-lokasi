@@ -238,19 +238,8 @@ html body header>div:first-child>div{padding-right:68px}
 #izin[hidden]{display:none}
 @media(min-width:1024px){
  html body header{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:240px!important;height:100%!important;margin:0!important}
-}
-@media(max-width:1023px){
- html body header>div:first-child{position:relative!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 8px 0 14px!important}
- html body header>div:first-child>div{padding-right:102px!important}
- html body header .nama-kecil{position:absolute!important;right:28px!important;left:auto!important;top:50%!important;transform:translateY(-50%);margin:0!important}
-}
-@media(max-width:1023px){html body header>div:first-child{padding-right:4px}}
-@media(min-width:1024px){html body header .nama-kecil{right:4px}}
-@media(max-width:1023px){
- html body header>div:first-child{max-width:none;padding-left:14px;padding-right:12px}
-}
-@media(min-width:1024px){
  html body header>div:first-child{overflow-y:auto}
+ html body header .nama-kecil{position:fixed;top:10px;right:12px}
  main{min-width:0;align-self:center}
 }
 @media(min-width:1024px) and (max-width:1279px){
@@ -258,19 +247,30 @@ html body header>div:first-child>div{padding-right:68px}
  #section-cuaca .grid.lg\:grid-cols-3>*{grid-column:auto!important}
 }
 @media(max-width:1023px){
- html body header .nama-kecil{position:static;margin:0;flex:none;font-size:17px;line-height:1.5;padding:4px 18px}
- html body header>div:first-child>div{padding-right:0;gap:8px}
- html body header #header-clock{font-size:11px}
- html body header>div:first-child>div>div:has(#header-clock){margin-left:auto}
+ html body{padding:0 0 74px!important}
+ html body header>div:first-child{max-width:none;padding:0 12px!important}
+ html body header>div:first-child>div{flex-wrap:nowrap!important;height:56px!important;min-height:56px;padding:0!important;gap:8px}
+ html body header>div:first-child>div>div:first-child{min-width:0;margin:0}
+ html body header .bg-clip-text{font-size:13px!important;white-space:nowrap}
+ html body header nav{display:none!important}
+ html body header>div:first-child>div>div:has(#header-clock){margin:0 0 0 auto!important;padding:4px 8px}
+ html body header #header-clock{font-size:10px!important}
+ html body header .nama-kecil{position:static;margin:0;flex:none;font-size:12px;padding:2px 11px}
+ html body header>div:last-child{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff!important;border-top:1px solid var(--garis)!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;gap:6px}
+ html body .mobile-nav-tab i{font-size:18px}
+ html body main{padding:10px 10px 20px!important}
+ html body .glass-card{padding:12px!important;border-radius:14px!important}
+ .tab-content>*+*{margin-top:10px!important}
+ html body #toast-container{bottom:84px}
+ html body #section-cuaca .lg\:col-span-2{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ html body #section-cuaca .lg\:col-span-2>*{padding:8px!important;font-size:10px;overflow-wrap:anywhere}
+ html body #section-cuaca .lg\:col-span-2>* .text-xl{font-size:15px}
+ html body #section-cuaca .lg\:col-span-2 i{display:none}
+ #weather-temp{font-size:48px!important}
+ html body #forecast-container{display:flex!important;overflow-x:auto;gap:8px}
+ #forecast-container>*{flex:0 0 92px}
 }
-@media(max-width:1023px){
- html body header .nama-kecil{font-size:15px;line-height:1.5;padding:4px 16px;top:calc(30px + env(safe-area-inset-top));right:12px}
- html body header>div:first-child>div{padding-right:80px}
-}
-@media(max-width:767px){
- html body header .nama-kecil{font-size:9px;line-height:1.4;letter-spacing:.04em;padding:1px 7px;top:calc(6px + env(safe-area-inset-top));right:8px}
- html body header>div:first-child>div{padding-right:36px}
-}
+@media(max-width:379px){html body header .bg-clip-text{display:none}}
 </style>
 </head>
   <body
