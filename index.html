@@ -10,11 +10,11 @@
     </title>
     <meta
       name="description"
-      content="Portal Informasi Terpadu Situbondo. Fitur Utama: ☀️ Cuaca Presisi &amp; Ramalan 5 Hari | 🌋 Info Gempa BMKG Realtime &amp; Peringatan Getar | 📹 Live CCTV Situbondo | 🗺️ Navigasi Maps Satelit."
+      content="Portal Informasi Terpadu Situbondo. Fitur Utama: ☀️ Cuaca Presisi &amp; Ramalan 5 Hari | 🌋 Info Gempa BMKG Realtime &amp; Peringatan Getar | 📹 Live CCTV Situbondo"
     />
     <meta
       name="keywords"
-      content="Portal DJugja, Cuaca Situbondo, Info Gempa BMKG, CCTV Situbondo, Maps Situbondo, Juglangan"
+      content="Portal DJugja, Cuaca Situbondo, Info Gempa BMKG, CCTV Situbondo, Juglangan"
     />
     <meta name="author" content="Aidil Ramadani" />
     <meta name="robots" content="index, follow" />
@@ -32,7 +32,7 @@
     />
     <meta
       property="og:description"
-      content="Layanan informasi terpadu: Cuaca Presisi GPS, Info Gempa TEWS BMKG, Live Stream CCTV Situbondo, & Navigasi Satelit."
+      content="Layanan informasi terpadu: Cuaca Presisi GPS, Info Gempa TEWS BMKG, Live Stream CCTV Situbondo."
     />
     <meta property="og:image" content="logo.png" />
     <meta property="og:url" content="https://juglangan-lokasi.vercel.app" />
@@ -156,7 +156,120 @@
         -webkit-overflow-scrolling: touch;
       }
     </style>
-  </head>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="tema-baru">
+:root{--bg:#eef2f8;--kartu:#fff;--tinta:#14213d;--redup:#5b6785;--garis:#dde3ef;--biru:#2346d8;--muda:#e8edff}
+html body{background:var(--bg)!important;color:var(--tinta)!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;overflow-x:hidden}
+html body::before{display:none}
+::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#b7c0d6}
+/* kartu */
+html body .glass-card{background:var(--kartu)!important;border:1px solid var(--garis)!important;border-radius:22px!important;backdrop-filter:none!important;box-shadow:none!important;min-width:0}
+main{max-width:1100px!important;padding:20px 16px 32px!important}
+.tab-content>*+*{margin-top:18px!important}
+/* warna teks untuk tema terang */
+body :is([class*="text-white"],[class*="text-slate-1"],[class*="text-slate-2"],[class*="text-slate-3"]){color:var(--tinta)!important}
+body :is([class*="text-slate-4"],[class*="text-slate-5"]){color:var(--redup)!important}
+body [class*="text-sky-"]{color:var(--biru)!important}
+body [class*="text-emerald-"],body [class*="text-teal-"]{color:#067a55!important}
+body [class*="text-amber-"]{color:#a25b00!important}
+body [class*="text-rose-"]{color:#c4173f!important}
+body :is([class*="bg-slate-9"],[class*="bg-slate-8"]){background:#f4f6fb!important;border-color:var(--garis)!important}
+body [class*="border-slate-"]{border-color:var(--garis)!important}
+/* header */
+html body header{background:var(--kartu)!important;border-bottom:1px solid var(--garis)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header>div:first-child>div{height:auto!important;min-height:64px;gap:8px;flex-wrap:wrap}
+header .bg-clip-text{color:var(--tinta)!important;background:none!important;font-size:15px!important}
+#header-clock{white-space:nowrap}
+.nama-kecil{font-size:11px;font-weight:700;color:var(--biru);background:var(--muda);padding:3px 10px;border-radius:99px}
+header nav{background:transparent!important;border:0!important}
+body .nav-tab{font-size:13px;padding:10px 14px}
+body .nav-tab.bg-slate-800{background:var(--biru)!important}
+body .nav-tab.bg-slate-800 *{color:#fff!important}
+/* navigasi bawah di HP */
+@media(max-width:767px){
+ header>div:last-child{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff!important;border-top:1px solid var(--garis);padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;gap:6px}
+ body{padding-bottom:76px}
+}
+body .mobile-nav-tab{padding:8px 0!important;border-radius:14px}
+body .mobile-nav-tab.bg-slate-800{background:var(--muda)!important}
+body .mobile-nav-tab.bg-slate-800 *{color:var(--biru)!important}
+/* sidebar di layar lebar */
+@media(min-width:1024px){
+ body{padding-left:240px}
+ html body header{position:fixed;inset:0 auto 0 0;width:240px;border:0!important;border-right:1px solid var(--garis)!important}
+ header>div:first-child{height:100%;padding:24px 16px!important}
+ header>div:first-child>div{height:100%!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;flex-wrap:nowrap;gap:24px}
+ header nav{display:flex!important;flex-direction:column;gap:6px;margin:0!important}
+ header nav>*{margin:0!important}
+ .nama-kecil{margin-top:auto;align-self:flex-start}
+}
+/* suhu utama */
+html body #section-cuaca .lg\:col-span-1.glass-card{background:linear-gradient(160deg,#2346d8,#152a86)!important;border:0!important;padding:24px}
+body #section-cuaca .lg\:col-span-1 :is(div,span,i){color:#fff!important}
+body #section-cuaca .lg\:col-span-1 [class*="bg-sky"]{background:#ffffff22!important;border:0}
+#weather-temp{font-size:clamp(56px,9vw,84px)!important;line-height:1}
+#bg-weather-icon{opacity:.12}
+#weather-location-name{overflow-wrap:anywhere}
+/* peringatan, toast, tombol */
+#quake-alert-modal{z-index:80!important;background:#14213dcc!important}
+#quake-alert-modal>div{background:#fff!important;max-height:92vh;overflow-y:auto}
+#toast-container{top:auto!important;bottom:90px;right:16px!important;max-width:min(320px,calc(100vw - 32px))!important}
+body :is(#btn-get-location,#btn-alarm-on,#quake-alert-modal button,#section-cctv a){background:var(--biru)!important;border-radius:14px}
+body :is(#btn-get-location,#btn-alarm-on,#quake-alert-modal button,#section-cctv a) *,body :is(#btn-get-location,#btn-alarm-on,#section-cctv a){color:#fff!important}
+body footer{background:transparent!important;border-color:var(--garis)!important}
+footer>div{flex-wrap:wrap}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff!important;color:var(--tinta)!important}
+/* tabel jadi kartu di HP */
+@media(max-width:767px){
+ #section-gempa table,#section-gempa tbody,#section-gempa tr,#section-gempa td{display:block;width:100%;min-width:0!important}
+ #section-gempa thead{display:none}
+ #section-gempa tr{border:1px solid var(--garis);border-radius:16px;margin-bottom:10px;padding:6px}
+ #section-gempa td{white-space:normal!important;padding:4px 8px!important;overflow-wrap:anywhere}
+ #section-gempa td:nth-child(3)::before{content:"Kedalaman: ";color:var(--redup)}
+ #section-gempa td:nth-child(5)::before{content:"Dirasakan: ";color:var(--redup)}
+}
+#izin{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:#14213db3}
+#izin>div{background:#fff;border-radius:24px;padding:24px;max-width:360px;max-height:90vh;overflow:auto;text-align:center}
+#izin button{width:100%;margin-top:10px;padding:13px;border-radius:14px;font-weight:700;background:var(--muda);color:var(--biru)}
+#izin #izin-ya{background:var(--biru);color:#fff}
+html body header .nama-kecil{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;margin:0;z-index:46;font-size:13px;font-weight:800;letter-spacing:.08em;color:#2b2a27!important;background:linear-gradient(135deg,#8d8a84,#e4e1da 35%,#a8a49c 60%,#d6d3cc);border:1px solid #8a867f;padding:4px 14px}
+html body header>div:first-child>div{padding-right:68px}
+@media(min-width:1024px){html body{padding-top:40px}html body header>div:first-child>div{padding-right:0}}
+#izin[hidden]{display:none}
+@media(max-width:1023px){
+ html body header>div:first-child{position:relative!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 8px 0 14px!important}
+ html body header>div:first-child>div{padding-right:102px!important}
+ html body header .nama-kecil{position:absolute!important;right:28px!important;left:auto!important;top:50%!important;transform:translateY(-50%);margin:0!important}
+}
+@media(max-width:1023px){html body header>div:first-child{padding-right:4px}}
+@media(min-width:1024px){html body header .nama-kecil{right:4px}}
+@media(max-width:1023px){
+ html body header>div:first-child{max-width:none;padding-left:14px;padding-right:12px}
+}
+@media(min-width:1024px){
+ html body header>div:first-child{overflow-y:auto}
+ main{min-width:0;align-self:center}
+}
+@media(min-width:1024px) and (max-width:1279px){
+ #section-cuaca .grid.lg\:grid-cols-3{grid-template-columns:minmax(0,1fr)}
+ #section-cuaca .grid.lg\:grid-cols-3>*{grid-column:auto!important}
+}
+@media(max-width:1023px){
+ html body header .nama-kecil{position:static;margin:0;flex:none;font-size:17px;line-height:1.5;padding:4px 18px}
+ html body header>div:first-child>div{padding-right:0;gap:8px}
+ html body header #header-clock{font-size:11px}
+ html body header>div:first-child>div>div:has(#header-clock){margin-left:auto}
+}
+@media(max-width:1023px){
+ html body header .nama-kecil{font-size:15px;line-height:1.5;padding:4px 16px;top:calc(30px + env(safe-area-inset-top));right:12px}
+ html body header>div:first-child>div{padding-right:80px}
+}
+@media(max-width:767px){
+ html body header .nama-kecil{font-size:9px;line-height:1.4;letter-spacing:.04em;padding:1px 7px;top:calc(6px + env(safe-area-inset-top));right:8px}
+ html body header>div:first-child>div{padding-right:36px}
+}
+</style>
+</head>
   <body
     class="bg-slate-950 text-slate-100 font-sans min-h-full flex flex-col antialiased selection:bg-sky-500 selection:text-white"
   >
@@ -294,15 +407,6 @@
               <i class="fa-solid fa-video text-sky-400"></i>
               <span>CCTV Situbondo</span>
             </button>
-
-            <button
-              onclick="switchTab('maps')"
-              id="tab-btn-maps"
-              class="nav-tab text-slate-400 hover:text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 flex items-center gap-1.5"
-            >
-              <i class="fa-solid fa-route text-emerald-400"></i>
-              <span>Maps</span>
-            </button>
           </nav>
 
           <!-- Status Clock Widget -->
@@ -314,6 +418,7 @@
             ></span>
             <span id="header-clock">--:--:-- WIB</span>
           </div>
+          <span class="nama-kecil">dill</span>
         </div>
       </div>
 
@@ -344,14 +449,6 @@
         >
           <i class="fa-solid fa-video text-xs mb-0.5"></i>
           <span>CCTV</span>
-        </button>
-        <button
-          onclick="switchTab('maps')"
-          id="mobile-tab-btn-maps"
-          class="mobile-nav-tab flex-1 py-1 flex flex-col items-center justify-center font-medium rounded-lg text-slate-400"
-        >
-          <i class="fa-solid fa-route text-xs mb-0.5"></i>
-          <span>Maps</span>
         </button>
       </div>
     </header>
@@ -945,166 +1042,7 @@
         </div>
       </section>
 
-      <!-- MENU 4: MAPS & RUTE SATELIT -->
-      <section id="section-maps" class="tab-content hidden space-y-4">
-        <div
-          class="glass-card rounded-xl p-4 border-l-4 border-l-emerald-500 relative"
-        >
-          <div
-            class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-4"
-          >
-            <div>
-              <div class="flex items-center gap-2">
-                <span
-                  class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                >
-                  <i class="fa-solid fa-route mr-1"></i> NAVIGASI SATELIT
-                </span>
-              </div>
-              <h1 class="text-lg font-bold text-white mt-1">
-                Pencari Rute Titik Asal ke Tujuan
-              </h1>
-            </div>
-
-            <button
-              onclick="setCurrentLocationAsOrigin()"
-              class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-medium text-xs rounded-lg border border-slate-700 transition flex items-center gap-1.5"
-            >
-              <i class="fa-solid fa-crosshairs"></i>
-              <span>Gunakan GPS Saya Sebagai Titik Awal</span>
-            </button>
-          </div>
-
-          <!-- Inputs Form Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 relative">
-            <div class="md:col-span-5 relative">
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Titik Awal (Asal):
-              </label>
-
-              <div class="relative">
-                <input
-                  type="text"
-                  id="route-origin-input"
-                  placeholder="Contoh: Desa Patokan, Situbondo..."
-                  autocomplete="off"
-                  oninput="onSearchLocationInput(this.value, 'origin')"
-                  class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-500 text-white rounded-lg px-3 py-2 text-xs placeholder-slate-500 transition"
-                />
-                <button
-                  onclick="clearInput('origin')"
-                  class="absolute right-2.5 top-2.5 text-slate-500 hover:text-slate-300 text-xs"
-                >
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-
-              <div
-                id="origin-suggestions"
-                class="suggestion-box absolute left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl hidden max-h-52 overflow-y-auto"
-              ></div>
-            </div>
-
-            <div class="md:col-span-5 relative">
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Titik Akhir (Tujuan):
-              </label>
-
-              <div class="relative">
-                <input
-                  type="text"
-                  id="route-dest-input"
-                  placeholder="Contoh: Besuki, Situbondo..."
-                  autocomplete="off"
-                  oninput="onSearchLocationInput(this.value, 'dest')"
-                  class="w-full bg-slate-900 border border-slate-700 focus:border-rose-500 text-white rounded-lg px-3 py-2 text-xs placeholder-slate-500 transition"
-                />
-                <button
-                  onclick="clearInput('dest')"
-                  class="absolute right-2.5 top-2.5 text-slate-500 hover:text-slate-300 text-xs"
-                >
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-
-              <div
-                id="dest-suggestions"
-                class="suggestion-box absolute left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl hidden max-h-52 overflow-y-auto"
-              ></div>
-            </div>
-
-            <div class="md:col-span-2 flex items-end">
-              <button
-                onclick="calculateAndDrawRoute()"
-                id="btn-start-route"
-                class="w-full py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-xs rounded-lg transition shadow active:scale-95 flex items-center justify-center gap-1.5"
-              >
-                <i class="fa-solid fa-play"></i>
-                <span>Mulai Rute</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Route Details Summary Box -->
-        <div
-          id="route-summary-card"
-          class="glass-card rounded-xl p-3 bg-slate-900/90 border border-emerald-500/30 hidden relative z-0"
-        >
-          <div
-            class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
-          >
-            <div class="flex items-center space-x-3">
-              <div
-                class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 text-base"
-              >
-                <i class="fa-solid fa-route"></i>
-              </div>
-              <div>
-                <div class="text-[10px] uppercase font-semibold text-slate-400">
-                  Rincian Perjalanan
-                </div>
-                <div
-                  id="route-title-text"
-                  class="text-xs font-bold text-white mt-0.5"
-                >
-                  Titik Awal ➔ Titik Tujuan
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 text-xs">
-              <div>
-                <span class="text-slate-400 text-[10px]">Jarak:</span>
-                <span
-                  id="route-distance-val"
-                  class="font-extrabold text-emerald-400 ml-1"
-                  >0 km</span
-                >
-              </div>
-              <div>
-                <span class="text-slate-400 text-[10px]">Waktu:</span>
-                <span
-                  id="route-duration-val"
-                  class="font-extrabold text-sky-400 ml-1"
-                  >0 mnt</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Leaflet Map Container -->
-        <div
-          class="glass-card rounded-xl p-1.5 bg-slate-900 overflow-hidden shadow-xl relative z-0"
-        >
-          <div
-            id="map-container"
-            class="w-full h-[380px] sm:h-[450px] rounded-lg"
-          ></div>
-        </div>
-      </section>
-    </main>
+      </main>
 
     <!-- FOOTER -->
     <footer
@@ -1113,9 +1051,7 @@
       <div
         class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2"
       >
-        <div>
-          Portal Informasi AIDIL &copy; <span id="footer-year">2027</span>
-        </div>
+        
         <div class="flex items-center gap-3 text-slate-400 text-[10px]">
           <a
             href="https://cctv.situbondokab.go.id/"
@@ -1150,13 +1086,6 @@
         locationDetail: "Mencari lokasi presisi Anda...",
         quakeDataLoaded: false,
         isQuakeLoading: false,
-        map: null,
-        originMarker: null,
-        destMarker: null,
-        routePolyline: null,
-        selectedOrigin: null,
-        selectedDest: null,
-        searchDebounceTimer: null,
         vibrationInterval: null,
       };
 
@@ -1236,25 +1165,7 @@
 
         setInterval(loadEarthquakeData, 20000);
 
-        document.getElementById("footer-year").textContent =
-          new Date().getFullYear();
-
-        document.addEventListener("click", function (e) {
-          if (
-            !e.target.closest("#route-origin-input") &&
-            !e.target.closest("#origin-suggestions")
-          ) {
-            document
-              .getElementById("origin-suggestions")
-              .classList.add("hidden");
-          }
-          if (
-            !e.target.closest("#route-dest-input") &&
-            !e.target.closest("#dest-suggestions")
-          ) {
-            document.getElementById("dest-suggestions").classList.add("hidden");
-          }
-        });
+        
       };
 
       function updateClock() {
@@ -1295,12 +1206,6 @@
         if (activeMobileBtn) {
           activeMobileBtn.classList.add("text-sky-400", "bg-slate-800");
           activeMobileBtn.classList.remove("text-slate-400");
-        }
-
-        if (tabName === "maps") {
-          setTimeout(() => {
-            initOrResizeMap();
-          }, 150);
         }
       }
 
@@ -1858,231 +1763,6 @@
         });
       }
 
-      function initOrResizeMap() {
-        const container = document.getElementById("map-container");
-        if (!container) return;
-
-        if (!state.map) {
-          state.map = L.map("map-container", { zoomControl: true }).setView(
-            [state.userCoords.lat, state.userCoords.lng],
-            13,
-          );
-
-          L.tileLayer(
-            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-            {
-              attribution: "Esri Satellite",
-              maxZoom: 19,
-            },
-          ).addTo(state.map);
-
-          L.tileLayer(
-            "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-            {
-              attribution: "Esri Labels",
-              maxZoom: 19,
-            },
-          ).addTo(state.map);
-
-          state.originMarker = L.marker([
-            state.userCoords.lat,
-            state.userCoords.lng,
-          ])
-            .addTo(state.map)
-            .bindPopup("<b>Posisi Anda saat ini</b>")
-            .openPopup();
-        }
-        state.map.invalidateSize();
-      }
-
-      /* SEARCH DROPDOWN DENGAN OPTIMASI KECEPATAN & SCROLLING */
-      function onSearchLocationInput(query, type) {
-        clearTimeout(state.searchDebounceTimer);
-        const suggestionsBox = document.getElementById(`${type}-suggestions`);
-
-        if (type === "origin") state.selectedOrigin = null;
-        if (type === "dest") state.selectedDest = null;
-
-        if (!query || query.trim().length < 2) {
-          suggestionsBox.classList.add("hidden");
-          return;
-        }
-
-        state.searchDebounceTimer = setTimeout(async () => {
-          try {
-            const searchUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=id&limit=6&addressdetails=1`;
-            const res = await fetch(searchUrl);
-            if (!res.ok) throw new Error();
-            const results = await res.json();
-            renderSuggestions(results, type);
-          } catch (err) {}
-        }, 300);
-      }
-
-      function renderSuggestions(results, type) {
-        const box = document.getElementById(`${type}-suggestions`);
-        box.innerHTML = "";
-
-        if (!results || results.length === 0) {
-          box.classList.add("hidden");
-          return;
-        }
-
-        results.forEach((item) => {
-          const div = document.createElement("div");
-          div.className =
-            "px-3 py-2.5 hover:bg-slate-800 text-xs text-slate-200 cursor-pointer border-b border-slate-800/60 flex items-center gap-2.5 transition active:bg-slate-700";
-          div.innerHTML = `
-            <i class="fa-solid fa-location-dot ${type === "origin" ? "text-emerald-400" : "text-rose-400"} shrink-0 text-sm"></i>
-            <div class="truncate">
-              <div class="font-bold text-white truncate">${item.display_name.split(",")[0]}</div>
-              <div class="text-[10px] text-slate-400 truncate">${item.display_name}</div>
-            </div>
-          `;
-          div.onclick = function () {
-            selectLocation(item, type);
-            box.classList.add("hidden");
-          };
-          box.appendChild(div);
-        });
-
-        box.classList.remove("hidden");
-      }
-
-      function selectLocation(item, type) {
-        const input = document.getElementById(`route-${type}-input`);
-        const name = item.display_name.split(",")[0];
-        input.value = name;
-        const lat = parseFloat(item.lat);
-        const lon = parseFloat(item.lon);
-
-        if (type === "origin") state.selectedOrigin = { name, lat, lng: lon };
-        else state.selectedDest = { name, lat, lng: lon };
-      }
-
-      function clearInput(type) {
-        document.getElementById(`route-${type}-input`).value = "";
-        document.getElementById(`${type}-suggestions`).classList.add("hidden");
-        if (type === "origin") state.selectedOrigin = null;
-        if (type === "dest") state.selectedDest = null;
-      }
-
-      function setCurrentLocationAsOrigin() {
-        const input = document.getElementById("route-origin-input");
-        input.value = "Lokasi Saya Saat Ini";
-        state.selectedOrigin = {
-          name: "Lokasi Saya saat ini",
-          lat: state.userCoords.lat,
-          lng: state.userCoords.lng,
-        };
-      }
-
-      /* PROSES PENCARIAN RUTE TEROPTIMASI CEPAT */
-      async function calculateAndDrawRoute() {
-        const originVal = document
-          .getElementById("route-origin-input")
-          .value.trim();
-        const destVal = document
-          .getElementById("route-dest-input")
-          .value.trim();
-
-        if (!originVal || !destVal) {
-          showToast("Mohon isi titik awal dan titik tujuan rute.", "error");
-          return;
-        }
-
-        const btn = document.getElementById("btn-start-route");
-        const origBtnText = btn.innerHTML;
-        btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Mencari...</span>`;
-        btn.disabled = true;
-
-        try {
-          if (!state.selectedOrigin || !state.selectedOrigin.lat) {
-            state.selectedOrigin = await geocodeText(originVal);
-          }
-          if (!state.selectedDest || !state.selectedDest.lat) {
-            state.selectedDest = await geocodeText(destVal);
-          }
-
-          if (!state.selectedOrigin || !state.selectedDest)
-            throw new Error("Lokasi tidak ditemukan.");
-
-          const o = state.selectedOrigin;
-          const d = state.selectedDest;
-
-          const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${o.lng},${o.lat};${d.lng},${d.lat}?overview=full&geometries=geojson`;
-          const routeRes = await fetch(osrmUrl);
-          if (!routeRes.ok) throw new Error();
-          const routeData = await routeRes.json();
-
-          if (!routeData.routes || routeData.routes.length === 0)
-            throw new Error("Rute tidak ditemukan.");
-
-          const route = routeData.routes[0];
-          const distKm = (route.distance / 1000).toFixed(1);
-          const durationMin = Math.round(route.duration / 60);
-
-          document
-            .getElementById("route-summary-card")
-            .classList.remove("hidden");
-          document.getElementById("route-title-text").textContent =
-            `${o.name} ➔ ${d.name}`;
-          document.getElementById("route-distance-val").textContent =
-            `${distKm} km`;
-          document.getElementById("route-duration-val").textContent =
-            `${durationMin} mnt`;
-
-          initOrResizeMap();
-
-          if (state.originMarker) state.map.removeLayer(state.originMarker);
-          if (state.destMarker) state.map.removeLayer(state.destMarker);
-          if (state.routePolyline) state.map.removeLayer(state.routePolyline);
-
-          const latLngs = route.geometry.coordinates.map((c) => [c[1], c[0]]);
-          state.routePolyline = L.polyline(latLngs, {
-            color: "#10b981",
-            weight: 5,
-            opacity: 0.9,
-          }).addTo(state.map);
-
-          state.originMarker = L.marker([o.lat, o.lng])
-            .addTo(state.map)
-            .bindPopup(`<b>Asal:</b> ${o.name}`)
-            .openPopup();
-          state.destMarker = L.marker([d.lat, d.lng])
-            .addTo(state.map)
-            .bindPopup(`<b>Tujuan:</b> ${d.name}`);
-
-          state.map.fitBounds(state.routePolyline.getBounds(), {
-            padding: [30, 30],
-          });
-        } catch (err) {
-          console.error(err);
-          showToast(
-            "Gagal menemukan rute. Coba pilih lokasi dari opsi rekomendasi.",
-            "error",
-          );
-        } finally {
-          btn.innerHTML = origBtnText;
-          btn.disabled = false;
-        }
-      }
-
-      async function geocodeText(queryText) {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(queryText)}&countrycodes=id&limit=1`;
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        const data = await res.json();
-        if (data && data.length > 0) {
-          return {
-            name: data[0].display_name.split(",")[0],
-            lat: parseFloat(data[0].lat),
-            lng: parseFloat(data[0].lon),
-          };
-        }
-        return null;
-      }
-
       function showToast(message, type = "info") {
         const container = document.getElementById("toast-container");
         const toast = document.createElement("div");
@@ -2145,9 +1825,6 @@
   // Perbaiki hal kecil pada tampilan
   const spinner = document.querySelector("#quake-loading > div");
   if (spinner) spinner.classList.add("border-[3px]");
-  // Saran lokasi di menu Maps jangan tertutup peta
-  const formCard = document.querySelector("#section-maps > div");
-  if (formCard) formCard.classList.add("z-20");
 
   /* ================= TOMBOL ALARM ================= */
   const banner = document.querySelector("#section-gempa > div");
@@ -2396,5 +2073,25 @@
   };
 })();
     </script>
-  </body>
+  <div id="izin" role="dialog" aria-modal="true" aria-labelledby="izin-judul"><div>
+<h2 id="izin-judul" style="font-size:20px;font-weight:800">Izinkan suara dan getar?</h2>
+<p style="margin:8px 0 8px;font-size:14px;color:#5b6785">Dipakai untuk membunyikan alarm saat ada gempa baru, selama website ini terbuka.</p>
+<button id="izin-ya">Izinkan suara &amp; getar</button><button id="izin-tidak">Jangan sekarang</button></div></div>
+<script>
+(function(){
+  let boleh=false;
+  const asli=window.startContinuousVibration;
+  window.startContinuousVibration=function(){ if(boleh) asli(); };
+  const tutup=()=>{document.getElementById("izin").hidden=true};
+  document.getElementById("btn-alarm-test").addEventListener("click",()=>{boleh=true},true);
+  document.getElementById("btn-alarm-on").addEventListener("click",(e)=>{
+    if(boleh) return;
+    e.stopImmediatePropagation();
+    document.getElementById("izin").hidden=false;
+  },true);
+  document.getElementById("izin-ya").onclick=()=>{boleh=true;document.getElementById("btn-alarm-on").click();tutup()};
+  document.getElementById("izin-tidak").onclick=tutup;
+})();
+</script>
+</body>
 </html>
